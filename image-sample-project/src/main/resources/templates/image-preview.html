@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title th:text="|${documentId} 표시 방식 비교|">1.JPG 표시 방식 비교</title>
+	<style>
+		body { font-family: system-ui, sans-serif; margin: 1.5rem; line-height: 1.5; }
+		h1 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+		.intro { color: #444; margin-bottom: 1.25rem; max-width: 52rem; }
+		.intro p { margin: 0 0 0.5rem; }
+		.intro p:last-child { margin-bottom: 0; }
+		.compare {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 1.25rem;
+			align-items: start;
+			max-width: 64rem;
+		}
+		@media (max-width: 640px) {
+			.compare { grid-template-columns: 1fr; }
+		}
+		.panel {
+			border: 1px solid #d0d7de;
+			border-radius: 8px;
+			padding: 1rem;
+			background: #fafbfc;
+		}
+		.panel h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+		.panel p { font-size: 0.875rem; color: #444; margin: 0 0 0.75rem; }
+		.panel code { font-size: 0.8rem; word-break: break-all; }
+		img.preview {
+			display: block;
+			width: 100%;
+			height: auto;
+			border: 1px solid #ccc;
+			border-radius: 6px;
+			background: #fff;
+		}
+		section.bytes-section { margin-top: 2rem; max-width: 64rem; }
+		section.bytes-section h2 { font-size: 1rem; margin-bottom: 0.5rem; }
+		pre.bytes {
+			background: #f6f8fa;
+			border: 1px solid #d0d7de;
+			border-radius: 6px;
+			padding: 1rem;
+			overflow-x: auto;
+			white-space: pre-wrap;
+			word-break: break-all;
+			font-size: 0.8rem;
+			margin: 0;
+		}
+	</style>
+</head>
+<body>
+	<h1 th:text="|${documentId} — 표시 방식 비교|">1.JPG — 표시 방식 비교</h1>
+	<div class="intro">
+		<p>
+			왼쪽은 이 HTML에 Base64 (byte stream)로 이미지를 넣은 경우입니다.
+			(추가 HTTP 요청 없음)
+		</p>
+		<p>
+			오른쪽은 전용 이미지 URL을 호출해서 이미지를 넣은 경우입니다.
+			(별도 HTTP 요청 1회)
+		</p>
+	</div>
+
+	<div class="compare">
+		<section class="panel">
+			<h2>이미지 Base64 (byte stream)</h2>
+			<img class="preview" th:src="${imageDataUri}" th:alt="|${documentId} (data URI)|" alt=""/>
+		</section>
+		<section class="panel">
+			<h2>전용 이미지 URL</h2>
+			<img class="preview" src="http://localhost:8080/1.JPG" th:alt="|${documentId} (URL)|" alt=""/>
+		</section>
+	</div>
+
+	<section class="bytes-section">
+		<h2 th:text="|${documentId} — 이미지 바이트 (10진)|">1.JPG — 이미지 바이트</h2>
+		<pre class="bytes" th:text="${byteListing}">[]</pre>
+	</section>
+</body>
+</html>
